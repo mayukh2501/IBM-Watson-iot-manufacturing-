@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBM Watson IoT Platform Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="top-bar">
+            <div class="logo-section">
+                <div class="hexagon-icon"></div>
+                <h1>IBM Watson IoT Platform <span class="subtitle">Manufacturing Intelligence Dashboard</span></h1>
+            </div>
+            <div class="status-section">
+                <span id="current-time">2026-04-12 17:40:20</span>
+                <span class="mqtt-offline">MQTT: OFFLINE</span>
+                <span><i class="user-icon"></i> admin</span>
+                <span class="org">Org: abc123-mtg</span>
+            </div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active">CNC001 — CNC Milling</button>
+            <button class="tab">CNC002 — Robotic Arm</button>
+            <button class="tab">CNC003 — Conveyor Belt</button>
+        </div>
+
+        <!-- Machine Info -->
+        <div class="machine-info">
+            <span>Machine: <strong class="highlight">CNC Milling</strong></span>
+            <span>ID: <strong class="highlight">CNC001</strong></span>
+            <span>Location: <strong class="highlight">Line A, Bay 3</strong></span>
+            <span>Protocol: <strong class="highlight">MQTT / TLS 1.3</strong></span>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="main-content">
+            <!-- Left Panel -->
+            <div class="left-panel">
+                <!-- Live Sensor Data -->
+                <div class="panel">
+                    <h2 class="panel-title">LIVE SENSOR DATA</h2>
+                    <div class="gauges-grid">
+                        <div class="gauge-card">
+                            <h3>Temperature</h3>
+                            <canvas id="gaugeTemp"></canvas>
+                            <div class="gauge-value">
+                                <span class="val" style="color: #ffb000;">80.5</span>
+                                <span class="unit">°C</span>
+                            </div>
+                        </div>
+                        <div class="gauge-card">
+                            <h3>Vibration</h3>
+                            <canvas id="gaugeVib"></canvas>
+                            <div class="gauge-value">
+                                <span class="val" style="color: #00e676;">2.3</span>
+                                <span class="unit">mm/s</span>
+                            </div>
+                        </div>
+                        <div class="gauge-card">
+                            <h3>Pressure</h3>
+                            <canvas id="gaugePres"></canvas>
+                            <div class="gauge-value">
+                                <span class="val" style="color: #ff9100;">4.8</span>
+                                <span class="unit">Bar</span>
+                            </div>
+                        </div>
+                        <div class="gauge-card">
+                            <h3>Spindle Spd</h3>
+                            <canvas id="gaugeSpin"></canvas>
+                            <div class="gauge-value">
+                                <span class="val" style="color: #2979ff;">28.8</span>
+                                <span class="unit">RPMx100</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-wear">
+                        <div class="wear-header">
+                            <span>Tool Wear Index</span>
+                            <span class="wear-percent">31.9%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 31.9%; background: #00e676;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-Time Trends -->
+                <div class="panel">
+                    <h2 class="panel-title">REAL-TIME TRENDS</h2>
+                    <div class="trends-grid">
+                        <div class="chart-container">
+                            <canvas id="chartTemp"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chartVib"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chartHealth"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="right-panel">
+                <div class="panel health-panel">
+                    <h2 class="panel-title text-center">MACHINE HEALTH SCORE</h2>
+                    <div class="health-score-value">99</div>
+                    <div class="health-score-max">/ 100</div>
+                    <div class="progress-bar-container health-progress">
+                        <div class="progress-bar" style="width: 99%; background: #00e676;"></div>
+                    </div>
+                    <div class="health-status normal-text">• NORMAL — OPERATING WELL</div>
+                </div>
+
+                <div class="panel alert-panel">
+                    <h2 class="panel-title">ALERT STATUS</h2>
+                    <ul class="alert-list">
+                        <li><span class="dot normal"></span> <strong class="normal-text">NORMAL</strong> <span
+                                class="desc">All parameters within range</span></li>
+                        <li><span class="dot warning"></span> <strong class="warning-text">WARNING</strong> <span
+                                class="desc">Approaching limit</span></li>
+                        <li><span class="dot caution"></span> <strong class="caution-text">CAUTION</strong> <span
+                                class="desc">Schedule maintenance soon</span></li>
+                        <li><span class="dot critical"></span> <strong class="critical-text">CRITICAL</strong> <span
+                                class="desc">Immediate action required!</span></li>
+                    </ul>
+                </div>
+
+                <div class="panel">
+                    <h2 class="panel-title">MAXIMO WORK ORDERS</h2>
+                    <div class="work-orders">
+                        No active work orders
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2 class="panel-title">MQTT STATUS</h2>
+                    <div class="mqtt-details">
+                        <div class="connecting"><span class="dot warning"></span> Connecting...</div>
+                        <div class="topic-path">Topic: iot-2/evt/status/fmt/json/CNC001</div>
+                    </div>
+                </div>
+
+                <div class="panel global-log">
+                    <h2 class="panel-title">GLOBAL EVENT LOG</h2>
+                    <div class="log-window" id="eventLog">
+                        <div>[17:37:50] [MQTT] <span class="warning-text">Connecting to broker.hivemq.com:1883...</span>
+                        </div>
+                        <div>[17:37:52] [SYSTEM] <span class="normal-text">Welcome admin! Watson IoT Platform
+                                ready.</span></div>
+                        <div>[17:37:56] [SYSTEM] Org ID: abc123-mtg | DB: watson_iot.db initialized.</div>
+                        <div>[17:39:00] [CNC001] <span class="normal-text">Simulation started. MQTT stream
+                                active.</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Buttons -->
+        <footer class="bottom-bar">
+            <button id="btn-start" class="btn btn-primary">▶ START</button>
+            <button id="btn-stop" class="btn btn-secondary">■ STOP</button>
+            <button id="btn-fault" class="btn btn-danger">⚠ INJECT FAULT</button>
+            <button id="btn-clear" class="btn btn-success">✓ CLEAR FAULT</button>
+            <button id="btn-reset" class="btn btn-secondary">↻ RESET</button>
+            <button id="btn-export" class="btn btn-secondary">EXPORT CSV</button>
+        </footer>
+    </div>
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
